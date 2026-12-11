@@ -142,16 +142,26 @@ http://localhost:8000
 
 ### Access the Admin Panel
 
-Admin users are automatically created during the initial setup. You can log in using:
+For local development only, the seed admin credentials are:
 
 - **Username:** `admin@climatewavers.dev`
 - **Password:** `admin123`
 
-Visit the admin panel at:
+Visit the local admin panel at:
 
 ```bash
 http://localhost:8000/admin
 ```
+
+Do not use the local seed credentials in production. Production FlowOps admins
+are provisioned by `ensure_flowops_admins` when
+`ENSURE_FLOWOPS_ADMINS_ON_BOOT=1`. Turn that setting on for the bootstrap deploy,
+then set it back to `0` after the accounts are created. The command manages only
+`hello@flowops.africa`,
+`flowops@gmail.com`, and `ismael@flowops.africa`; it preserves passwords for
+existing users and requires separate password secrets (at least 16 characters)
+to create missing accounts. Set `FLOWOPS_HELLO_ADMIN_PASSWORD`,
+`FLOWOPS_GMAIL_ADMIN_PASSWORD`, and `ISMAEL_FLOWOPS_ADMIN_PASSWORD` in Render.
 
 ### Viewing Logs
 

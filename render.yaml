@@ -31,6 +31,14 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
+      - key: ENSURE_FLOWOPS_ADMINS_ON_BOOT
+        value: "0"
+      - key: FLOWOPS_HELLO_ADMIN_PASSWORD
+        sync: false
+      - key: FLOWOPS_GMAIL_ADMIN_PASSWORD
+        sync: false
+      - key: ISMAEL_FLOWOPS_ADMIN_PASSWORD
+        sync: false
       - key: ALLOWED_HOSTS
         sync: false
       - key: BASE_URL
