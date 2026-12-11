@@ -20,7 +20,7 @@ FLOWOPS_ADMINS = (
         "password_env": "FLOWOPS_HELLO_ADMIN_PASSWORD",
     },
     {
-        "email": "flowops@gmail.com",
+        "email": "flowopsafrica@gmail.com",
         "username": "flowops-gmail",
         "first_name": "FlowOps",
         "last_name": "Admin",
