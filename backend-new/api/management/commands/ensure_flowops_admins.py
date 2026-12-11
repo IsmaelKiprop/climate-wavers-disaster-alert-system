@@ -48,6 +48,10 @@ class Command(BaseCommand):
         for admin in FLOWOPS_ADMINS:
             email = admin["email"]
             user = User.objects.filter(email__iexact=email).first()
+            password = os.environ.get(admin["password_env"])
+            valid_password = bool(
+                password and len(password) >= 16 and not password.isspace()
+            )
 
             if user:
                 changed_fields = []
@@ -61,6 +65,15 @@ class Command(BaseCommand):
                         setattr(user, field, value)
                         changed_fields.append(field)
 
+                # The tree-project seed creates hello@flowops.africa with an
+                # unusable password. Give such an account its configured secret.
+                if not user.has_usable_password():
+                    if valid_password:
+                        user.set_password(password)
+                        changed_fields.append("password")
+                    else:
+                        awaiting_password.append(admin["password_env"])
+
                 if changed_fields:
                     user.save(update_fields=changed_fields)
                     promoted += 1
@@ -69,8 +82,7 @@ class Command(BaseCommand):
                     unchanged += 1
                 continue
 
-            password = os.environ.get(admin["password_env"])
-            if not password or len(password) < 16 or password.isspace():
+            if not valid_password:
                 awaiting_password.append(admin["password_env"])
                 continue
 
