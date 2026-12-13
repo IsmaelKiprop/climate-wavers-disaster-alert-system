@@ -1,8 +1,24 @@
 /**
  * Facebook-style feed cache: show the last loaded posts when offline.
  */
-const PREFIX = "cw-feed-cache-v1:";
+const PREFIX = "cw-feed-cache-v2:";
+const LEGACY_PREFIXES = ["cw-feed-cache-v1:"];
 const MAX_PAGES = 8;
+
+function removeLegacyFeedCaches() {
+  try {
+    for (const prefix of LEGACY_PREFIXES) {
+      const keys = [];
+      for (let index = 0; index < localStorage.length; index += 1) {
+        const key = localStorage.key(index);
+        if (key?.startsWith(prefix)) keys.push(key);
+      }
+      keys.forEach((key) => localStorage.removeItem(key));
+    }
+  } catch {
+    /* Storage may be unavailable in private browsing; ignore. */
+  }
+}
 
 function keyFor(parts) {
   return PREFIX + parts.filter((p) => p != null && p !== "").join("|");
@@ -28,6 +44,7 @@ export function saveFeedCache(cacheKeyParts, pageData) {
 
 export function loadFeedCache(cacheKeyParts) {
   try {
+    removeLegacyFeedCaches();
     const raw = localStorage.getItem(keyFor(cacheKeyParts));
     if (!raw) return null;
     const parsed = JSON.parse(raw);
