@@ -1867,6 +1867,41 @@ Thank you for your understanding! 🌱
                           className={fieldClass}
                         />
                       </div>
+                      <div>
+                        <label className={labelClass} htmlFor="project-funding-goal">
+                          Funding goal (USD)
+                        </label>
+                        <input
+                          id="project-funding-goal"
+                          type="number"
+                          name="funding_goal"
+                          value={formData.funding_goal ?? ''}
+                          onChange={handleInputChange}
+                          min="0.01"
+                          step="0.01"
+                          placeholder="Calculated from species"
+                          className={fieldClass}
+                        />
+                        <p className="text-xs text-muted mt-1.5">
+                          Leave blank to use the total value of the species targets.
+                        </p>
+                      </div>
+                      <div>
+                        <label className={labelClass} htmlFor="project-total-budget">
+                          Total budget (USD)
+                        </label>
+                        <input
+                          id="project-total-budget"
+                          type="number"
+                          name="total_budget"
+                          value={formData.total_budget ?? ''}
+                          onChange={handleInputChange}
+                          min="0.01"
+                          step="0.01"
+                          placeholder="Calculated from species"
+                          className={fieldClass}
+                        />
+                      </div>
                     </div>
 
                     <div className="mt-6">
