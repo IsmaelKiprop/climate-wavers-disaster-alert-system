@@ -35,7 +35,7 @@ from .models import (
     TreeProjectDonation,
 )
 from .signals import send_to_websocket
-from .tree_admin import approve_tree_admin_org
+from .tree_admin import approve_tree_admin_org, user_can_verify_tree_projects
 
 logger = logging.getLogger(__name__)
 
@@ -893,12 +893,29 @@ class PlatformAdminTreeProjectVerifyView(APIView):
     permission_classes = [IsAuthenticated, IsPlatformStaff]
 
     def post(self, request, project_id):
+        if not user_can_verify_tree_projects(request.user):
+            return Response({"detail": "Platform administrator access required"}, status=403)
         p = TreeProject.objects.filter(id=project_id).first()
         if not p:
             return Response({"detail": "Not found"}, status=404)
+        if not request.user.is_superuser:
+            from .models import TreeAdminMembership
+
+            if p.organization_id == request.user.id or (
+                p.tree_admin_org_id
+                and TreeAdminMembership.objects.filter(
+                    user=request.user, org_id=p.tree_admin_org_id
+                ).exists()
+            ):
+                return Response({"detail": "You cannot verify your own projects"}, status=403)
         p.is_verified = True
         p.verified_by = request.user
-        p.save(update_fields=["is_verified", "verified_by"])
+        p.verification_date = timezone.now()
+        fields = ["is_verified", "verified_by", "verification_date"]
+        if p.status == "pending_approval":
+            p.status = "active"
+            fields.append("status")
+        p.save(update_fields=fields)
         return Response({"project": serialize_tree_project(p)})
 
 

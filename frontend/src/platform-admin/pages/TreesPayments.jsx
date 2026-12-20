@@ -401,7 +401,7 @@ const TreesPayments = () => {
           <button type="button" onClick={() => setSelectedId(r.id)} className="h-9 px-2.5 text-xs border border-border">
             Details
           </button>
-          {!r.is_verified ? (
+          {!r.is_verified || r.status === "pending_approval" ? (
             <ConfirmAction label="Verify" busy={busyId === r.id} onConfirm={() => verifyProject(r.id)} />
           ) : (
             <Link to="/app/admin/tree-projects" className="text-xs text-primary hover:underline self-center">
@@ -715,7 +715,7 @@ const TreesPayments = () => {
         subtitle={`ID #${selected.id}`}
         badge={<StatusBadge value={selected.is_verified ? "verified" : "unverified"} tone={selected.is_verified ? "ok" : "warn"} />}
         actions={
-          !selected.is_verified ? (
+          !selected.is_verified || selected.status === "pending_approval" ? (
             <ConfirmAction label="Verify" busy={busyId === selected.id} onConfirm={() => verifyProject(selected.id)} />
           ) : (
             <Link to="/app/admin/tree-projects" className="h-9 px-2.5 text-xs border border-border inline-flex items-center">

@@ -2401,7 +2401,7 @@ Thank you for your understanding! 🌱
                         >
                           <FaEdit />
                         </button>
-                        {!project.is_verified && canVerifyProjects && (
+                        {(!project.is_verified || project.status === 'pending_approval') && canVerifyProjects && (
                           <button
                             type="button"
                             onClick={() => handleVerify(project.id)}
